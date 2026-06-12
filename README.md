@@ -1,16 +1,82 @@
-# React + Vite
+# Quick Khata 📒
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, offline-first invoicing and ledger app built for small Pakistani businesses — shopkeepers, home-based sellers, and freelancers who need a simple way to track sales, customer accounts, and payments.
 
-Currently, two official plugins are available:
+![Quick Khata](public/icon.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- **Dashboard** — Real-time business overview with revenue charts, payment status breakdown, and top customers
+- **New Invoice** — Create invoices with live receipt preview, save customer details automatically
+- **Khata Book** — Track every customer's account — paid, pending, and partial balances
+- **Reports & Analytics** — Weekly activity, category-wise sales, revenue vs target charts
+- **Customers** — Searchable customer directory with order history and payment status
+- **Shop Info** — Customize your business details, logo, and receipt branding
+- **Settings** — Font size, sidebar layout, invoice numbering, currency, and data backup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🎨 Design
 
-## Expanding the ESLint configuration
+- Dark theme with emerald accent
+- Fully responsive — works on desktop, tablet, and mobile
+- Collapsible sidebar (compact/normal modes)
+- Smooth animations and transitions
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 💾 Data Storage
+
+All data is stored locally in your browser using `localStorage` — fully offline, no internet required, no backend needed.
+
+- Export your data as JSON (full backup) or CSV (invoices)
+- Import previous backups anytime
+- Clear invoices or all data with confirmation safeguards
+
+## 🛠️ Tech Stack
+
+- **React** + **Vite**
+- **React Router** for navigation
+- **Recharts** for data visualization
+- **Lucide React** for icons
+- Plain CSS with custom theming (no CSS framework dependency)
+
+## 🚀 Getting Started
+
+```bash
+# Clone the repository
+git clone https://github.com/mehreencodes/Khata-pro.git
+
+# Navigate to project folder
+cd Khata-pro
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## 📦 Build for Production
+
+```bash
+npm run build
+```
+
+## 📱 Pages
+
+| Page | Route | Description |
+|------|-------|-------------|
+| Dashboard | `/dashboard` | Business overview, charts, quick actions |
+| New Invoice | `/invoice` | Create and save invoices |
+| Khata Book | `/khata` | Customer ledger and payment tracking |
+| Reports | `/reports` | Sales analytics and trends |
+| Customers | `/customers` | Customer directory |
+| Shop Info | `/shop` | Business profile and branding |
+| Settings | `/settings` | App preferences and data management |
+
+## 📄 License
+
+This project is open source and available for personal and educational use.
+
+---
+
+Built with ❤️ for small businesses
