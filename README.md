@@ -4,6 +4,8 @@ A modern, offline-first invoicing and ledger app built for small Pakistani busin
 
 ![Quick Khata](public/icon.png)
 
+🔗 **Live Demo:** [https://khata-pro-gamma.vercel.app/](https://khata-pro-gamma.vercel.app/)
+
 ## ✨ Features
 
 - **Dashboard** — Real-time business overview with revenue charts, payment status breakdown, and top customers
@@ -79,4 +81,4 @@ This project is open source and available for personal and educational use.
 
 ---
 
-Built with ❤️ for small businesses
+Made with ❤️ by **Mehreen**
