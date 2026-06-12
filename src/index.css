@@ -1,0 +1,734 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Lora:ital,wght@0,600;1,500&display=swap');
+
+
+:root {
+  --accent:        #059669;
+  --accent-dark:   #047857;
+  --accent-rgb:    5,150,105;
+  --accent-light:  rgba(5,150,105,0.15);
+  --accent-text:   #059669;
+  --accent-shadow: 0 4px 20px rgba(5,150,105,0.35);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  /* background: #0F172A; */
+    background: #111827;
+  color: #F1F5F9;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ════════════════════════════════
+   RESPONSIVE LAYOUT
+════════════════════════════════ */
+
+/* ── App Shell ── */
+#root > div {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Mobile overlay backdrop ── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 40;
+  backdrop-filter: blur(2px);
+}
+
+/* ── Mobile menu toggle button ── */
+/*.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 9px;
+  cursor: pointer;
+  color: #94A3B8;
+  flex-shrink: 0;
+margin-right: 5rem;
+}*/
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 9px;
+  cursor: pointer;
+  color: #94A3B8;
+  flex-shrink: 0;
+
+    margin-right: 0;
+  margin-left: -8px;
+}
+/* ════ TABLET — max 1024px ════ */
+@media (max-width: 1024px) {
+
+  /* Sidebar narrower */
+  aside {
+    width: 64px !important;
+    overflow: hidden;
+  }
+
+  aside .sidebar-logo-text,
+  aside .sidebar-label-text,
+  aside .sidebar-sync-text {
+    display: none !important;
+  }
+
+  aside .sidebar-logo {
+    justify-content: center !important;
+    padding: 16px 12px !important;
+  }
+
+  aside .sidebar-nav-item {
+    justify-content: center !important;
+    padding: 10px 0 !important;
+  }
+
+  aside .sidebar-section-label {
+    display: none !important;
+  }
+
+  /* Grid adjustments */
+  .kpi-grid,
+  [style*="grid-template-columns: repeat(4"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  [style*="1.6fr 1fr"],
+  [style*="1.55fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  [style*="1.3fr 1fr"],
+  [style*="1.2fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ════ MOBILE — max 768px ════ */
+@media (max-width: 768px) {
+
+  /* Show mobile menu button */
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+
+  /* Sidebar — slides in as drawer */
+  aside {
+    position: fixed !important;
+    left: -280px !important;
+    top: 0 !important;
+    height: 100vh !important;
+    width: 260px !important;
+    z-index: 50 !important;
+    transition: left 0.3s ease !important;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.5) !important;
+  }
+
+  aside.open {
+    left: 0 !important;
+  }
+
+  aside .sidebar-logo-text,
+  aside .sidebar-label-text,
+  aside .sidebar-sync-text {
+    display: flex !important;
+  }
+
+  aside .sidebar-section-label {
+    display: block !important;
+  }
+
+  aside .sidebar-nav-item {
+    justify-content: flex-start !important;
+    padding: 9px 12px !important;
+  }
+
+  /* Show overlay when sidebar open */
+  .sidebar-overlay.open {
+    display: block !important;
+  }
+
+  /* Topbar */
+  .topbar-title { font-size: 14px !important; }
+  .topbar-sub   { display: none !important; }
+
+  /* Page content padding */
+  [style*="padding: 24px 28px"],
+  [style*="padding: 28px 32px"] {
+    padding: 16px !important;
+  }
+
+  /* All grids → single column */
+  [style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* KPI — 2 cols on mobile */
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Invoice form — stack */
+  [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Charts height reduce */
+  .recharts-responsive-container {
+    height: 200px !important;
+  }
+
+  /* Tables — horizontal scroll */
+  table {
+    min-width: 600px;
+  }
+
+  [style*="overflowX: auto"],
+  .table-wrapper {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Topbar right — hide filter tabs */
+  .topbar-filters {
+    display: none !important;
+  }
+
+  /* New Invoice btn — smaller */
+  .topbar-invoice-btn {
+    padding: 7px 12px !important;
+    font-size: 11px !important;
+  }
+
+  /* Cards padding */
+  [style*="padding: 22px"],
+  [style*="padding: 20px"] {
+    padding: 14px !important;
+  }
+
+  /* Modal — full width */
+  [style*="width: 380"] {
+    width: calc(100vw - 32px) !important;
+    margin: 0 16px !important;
+  }
+
+  /* Quick actions — 2 cols */
+  [style*="repeat(4, 1fr)"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Dropdowns — full width */
+  [style*="width: 320"] {
+    width: calc(100vw - 32px) !important;
+    right: -50px !important;
+  }
+}
+
+/* ════ SMALL MOBILE — max 480px ════ */
+@media (max-width: 480px) {
+
+  html, body { font-size: 13px; }
+
+  /* KPI — 1 col */
+  .kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Topbar — compact */
+  .topbar {
+    padding: 0 14px !important;
+    height: 52px !important;
+  }
+
+  /* Page title */
+  [style*="fontSize: 20"],
+  [style*="fontSize: 22"] {
+    font-size: 17px !important;
+  }
+
+  /* Hide sub text */
+  [style*="fontSize: 12"][style*="color: #9CA3AF"],
+  [style*="fontSize: 12"][style*="color: t.text4"] {
+    display: none !important;
+  }
+
+  /* Buttons — smaller */
+  button[style*="padding: 10px 20px"] {
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+  }
+
+  /* Receipt preview — full width */
+  [style*="position: sticky"] {
+    position: relative !important;
+  }
+
+  /* Form grid */
+  [style*="grid-template-columns: 1fr 90px 70px 36px"] {
+    grid-template-columns: 1fr 80px 60px 32px !important;
+    gap: 6px !important;
+  }
+}
+
+/* ════ PRINT STYLES ════ */
+@media print {
+  aside, .topbar { display: none !important; }
+
+  .receipt-paper {
+    border: 1px solid #ccc !important;
+    padding: 20px !important;
+  }
+}
+/* ── Mobile close button show ── */
+@media (max-width: 768px) {
+  .mobile-close-btn {
+    display: flex !important;
+  }
+
+  .sidebar-overlay {
+    display: block !important;
+  }
+
+  aside {
+    position: fixed !important;
+    left: -280px !important;
+    top: 0 !important;
+    height: 100vh !important;
+    width: 260px !important;
+    z-index: 50 !important;
+    transition: left 0.3s ease !important;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.5) !important;
+  }
+
+  aside.open {
+    left: 0 !important;
+  }
+
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+}
+/* ── Dropdowns responsive ── */
+@media (max-width: 480px) {
+  /* Search input smaller */
+  .search-dropdown input {
+    font-size: 12px !important;
+  }
+
+  /* Notification items compact */
+  .notif-item {
+    padding: 10px 12px !important;
+    margin-left: 5rem;
+  }
+
+  /* Dropdown max height */
+  [style*="maxHeight: 300"] {
+    max-height: 200px !important;
+  }
+
+  /* Topbar icons smaller */
+  [style*="width: 36"][style*="height: 36"] {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  /* Topbar gap smaller */
+  [style*="gap: 8"][style*="alignItems: center"] {
+    gap: 5px !important;
+  }
+}
+
+/* ── Tablet dropdowns ── */
+@media (max-width: 768px) {
+  /* Dropdowns full width on very small */
+  [style*="width: 320"] {
+    width: min(320px, calc(100vw - 24px)) !important;
+  }
+
+  /* Notification max height */
+  [style*="maxHeight: 300"] {
+    max-height: 240px !important;
+  }
+}
+@media (max-width: 640px) {
+  /* Force dropdowns to stay within viewport */
+  [style*="position: absolute"][style*="top: 44"] {
+    position: fixed !important;
+    top: 58px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    transform: none !important;
+  }
+}
+@media (max-width: 768px) {
+
+  .dashboard-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+  }
+
+  /* Good Morning section */
+  .dashboard-header > div:first-child {
+    width: 100%;
+  }
+
+  /* Filters + button section */
+  .dashboard-header > div:last-child {
+    width: 100%;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+
+  /* New Invoice button */
+  .dashboard-header button {
+    width: 100%;
+    justify-content: center !important;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .dashboard-header h1 {
+    font-size: 18px !important;
+  }
+
+  .dashboard-header p {
+    font-size: 11px !important;
+    line-height: 1.5;
+  }
+
+  .dashboard-header button {
+    height: 42px;
+    font-size: 12px !important;
+  }
+}
+@media (max-width: 768px) {
+
+  /* This Month / Last Month / This Year */
+  .dashboard-header > div:last-child > div:first-child {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .dashboard-header > div:last-child > div:first-child button {
+    width: 100%;
+    justify-content: center;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    font-size: 12px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Paid vs Pending Responsive */
+
+@media (max-width: 768px) {
+
+  .paid-pending-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  /* Collected + Pending */
+  .paid-pending-header > div:last-child {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .paid-pending-header > div:last-child > div {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .paid-pending-header {
+    gap: 10px !important;
+  }
+
+  .paid-pending-header > div:first-child > div:first-child {
+    font-size: 13px !important;
+  }
+
+  .paid-pending-header > div:first-child > div:last-child {
+    font-size: 10px !important;
+    line-height: 1.5;
+    margin-top: 4px !important;
+  }
+
+  .paid-pending-header > div:last-child > div {
+    font-size: 10px !important;
+    padding: 6px 8px !important;
+  }
+}
+@media (max-width: 768px) {
+
+  .accounts-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  /* Right side wrapper */
+  .accounts-header > div:last-child {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100%;
+    gap: 10px !important;
+  }
+
+  /* Search Box */
+  .accounts-header > div:last-child > div:first-child {
+    width: 100%;
+  }
+
+  .accounts-header input {
+    width: 100% !important;
+  }
+
+  /* All / Pending / Cleared */
+  .accounts-header > div:last-child > div:nth-child(2) {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .accounts-header > div:last-child > div:nth-child(2) button {
+    width: 100%;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Export + Invoice buttons */
+  .accounts-header > div:last-child > button {
+    flex: 1;
+  }
+
+  .accounts-header > div:last-child {
+    position: relative;
+  }
+
+  .accounts-header-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+}
+@media (max-width: 768px) {
+
+  .customerCard {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px;
+  }
+
+  /* ROW 1: Heading + subtitle */
+  .customerCard > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 2px;
+  }
+
+  /* ROW 2: Search */
+  .customerCard .searchBox {
+    width: 100%;
+    display: flex;
+  }
+
+  .customerCard input {
+    width: 100% !important;
+  }
+
+  /* ROW 3: All / Pending / Cleared */
+  .customerCard .filterGroup {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .customerCard .filterGroup button {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* ROW 4: Export + New Invoice */
+  .customerCard .actionButtons {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .customerCard .actionButtons button {
+    width: 100%;
+  }
+}
+@media (max-width: 768px) {
+  .headerButtons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .headerBtn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+/* ── Customers/Khata Table Responsive ── */
+
+@media (max-width: 768px) {
+
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 700px;
+    width: 100%;
+  }
+
+  table th,
+  table td {
+    padding: 10px 8px !important;
+    font-size: 11px !important;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+
+  table {
+    min-width: 650px;
+  }
+
+  table th,
+  table td {
+    padding: 8px 6px !important;
+    font-size: 10px !important;
+  }
+}
+@media (max-width: 768px) {
+
+  /* Reports Header */
+  .reports-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  /* Heading + Paragraph */
+  .reports-header > div:first-child {
+    text-align: left;
+  }
+
+  /* Export Button */
+  .reports-header > button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 768px) {
+
+  .recentInvoicesCard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden !important;
+  }
+
+  /* header (Recent Invoices + button) fixed */
+  .recentInvoicesCard > div:first-child {
+    flex-shrink: 0;
+  }
+
+  /* ONLY TABLE SCROLL */
+  .recentInvoicesCard table {
+    display: block;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+
+  /* keep rows clean */
+  .recentInvoicesCard table thead,
+  .recentInvoicesCard table tbody {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+}
+
+@media (max-width: 480px) {
+  .recentInvoicesCard table {
+    max-height: 220px;
+  }
+}
